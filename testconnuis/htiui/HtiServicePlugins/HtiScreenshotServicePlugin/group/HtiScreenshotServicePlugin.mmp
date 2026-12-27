@@ -41,7 +41,7 @@ START RESOURCE  ../data/1020DEC2.rss
 TARGET          HtiScreenshotServicePlugin.rsc
 END
 
-#if ( SYMBIAN_VERSION_SUPPORT < SYMBIAN_4 )
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 && SYMBIAN_VERSION_SUPPORT < SYMBIAN_4 )
 LIBRARY         alfclient.lib
 #endif
 LIBRARY         avkon.lib

@@ -20,7 +20,10 @@
 #define HTIMAILBOXHANDLER_H_
 
 // INCLUDES
+#include "../../../symbian_version.hrh"
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
 #include <cmmanager.h>
+#endif
 #include <msvapi.h>
 #include <HtiServicePluginInterface.h>
 
@@ -108,7 +111,9 @@ class CHtiMailboxHandler : public CBase,
         MHtiDispatcher* iDispatcher;
 
         // Handle to connection manager
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
         RCmManager iCmManager;
+#endif
 
         // Email account settings
         TInt    iMailboxType;

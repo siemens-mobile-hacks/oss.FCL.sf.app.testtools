@@ -33,14 +33,18 @@
 #include <SWInstApi.h>
 #include <swi/sisregistrysession.h>
 #include <swi/sisregistrypackage.h>
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
 #include <widgetregistryclient.h>
+#endif
 #else
 #include <usif/sif/sif.h>
 #include <usif/scr/scr.h>    //RSoftwareComponentRegistry
 #endif
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
 #include <javaregistryincludes.h>
 
 using namespace Java;
+#endif
 #if ( SYMBIAN_VERSION_SUPPORT >= SYMBIAN_4 )
 _LIT8( KSisxMimeType, "x-epoc/x-sisx-app" );
 _LIT8( KSisMimeType, "application/vnd.symbian.install" );
@@ -158,7 +162,9 @@ void CHtiAppControl::ConstructL()
     iMimeTypes->AppendL( KJavaMIMEType() );
     iMimeTypes->AppendL( KJarxMIMEType() );
 #endif
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
     iMimeTypes->AppendL( KWidgetMime() ); // from widgetregistryconstants.h
+#endif
 #if ( SYMBIAN_VERSION_SUPPORT < SYMBIAN_4 )
     iAugmentationIndex = 0;
 #endif
@@ -1926,6 +1932,7 @@ TInt CHtiAppControl::GetPackageUidL( const TDesC& aPackageName,
         User::Leave( KErrNotFound );
         }
 
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
     else if ( aMimeIndex > 2 && aMimeIndex < 7 ) // Java
         {
             RArray<TUid> uids;
@@ -2001,6 +2008,7 @@ TInt CHtiAppControl::GetPackageUidL( const TDesC& aPackageName,
         return uid;
         }
 
+#endif
     else  // invalid mime index
         {
         User::Leave( KErrArgument );

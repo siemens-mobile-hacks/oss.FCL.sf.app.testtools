@@ -25,21 +25,27 @@
 
 #if ( SYMBIAN_VERSION_SUPPORT < SYMBIAN_4 )
 #include <aknkeylock.h>
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
 #include <ScreensaverInternalPSKeys.h>
+#endif
 #endif
 
 #include <AknSkinsInternalCRKeys.h>
 #include <AknsSkinUID.h>
 #include <AknsSrvClient.h>
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
 #include <AknFepInternalCRKeys.h>
 #include <AknFepGlobalEnums.h> //For chinese input modes
+#endif
 #include <CommonEngineDomainCRKeys.h>
 #include <featmgr.h>
 #include <bautils.h>
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
 #include <btengsettings.h>
 #include <btengdomaincrkeys.h>
 #include <bt_subscribe.h>
 #include <btmanclient.h>
+#endif
 #include <centralrepository.h>
 #include <CoreApplicationUIsSDKCRKeys.h>
 #include <DRMRightsClient.h>
@@ -51,7 +57,9 @@
 #include <mmtsy_names.h>
 #include <rmmcustomapi.h>
 #include <hwrmpowerstatesdkpskeys.h>
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
 #include <settingsinternalcrkeys.h>
+#endif
 #include <sysutil.h>
 #include <tz.h>
 
@@ -376,12 +384,14 @@ void CHtiSysInfoServicePlugin::ProcessMessageL(const TDesC8& aMessage,
                 HandleSetDateTimeFormatL( aMessage );
                 }
                 break;
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
             case ESetLanguage:
                 {
                 HTI_LOG_TEXT("ESetLanguage");
                 HandleSetLanguageL( aMessage);
                 }
                 break;
+#endif
             case ELightStatus:
             case ELightOn:
             case ELightOff:
@@ -392,6 +402,7 @@ void CHtiSysInfoServicePlugin::ProcessMessageL(const TDesC8& aMessage,
                 HandleLightsCommandL( aMessage );
                 }
                 break;
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
             case EScreenSaverDisable:
             case EScreenSaverEnable:
                 {
@@ -405,6 +416,7 @@ void CHtiSysInfoServicePlugin::ProcessMessageL(const TDesC8& aMessage,
                 HandleScreenSaverTimeoutCommandL( aMessage );
                 }
                 break;
+#endif
             case ENetworkModeSet:
             case ENetworkModeSetNoReboot:
             case ENetworkModeGet:
@@ -413,18 +425,21 @@ void CHtiSysInfoServicePlugin::ProcessMessageL(const TDesC8& aMessage,
                 HandleNetworkModeCommandL( aMessage );
                 }
                 break;
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
             case EHsdpaSet:
                 {
                 HTI_LOG_TEXT( "EHsdpaSet" );
                 HandleHsdpaCommandL( aMessage );
                 }
                 break;
+#endif
             case EIrActivate:
                 {
                 HTI_LOG_TEXT( "EIrActivate" );
                 HandleIrActivateCommandL( aMessage );
                 }
                 break;
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
             case EBtPower:
                 {
                 HTI_LOG_TEXT( "EBtPower" );
@@ -443,18 +458,21 @@ void CHtiSysInfoServicePlugin::ProcessMessageL(const TDesC8& aMessage,
                 HandleBtDeletePairingsL( aMessage );
                 }
                 break;
+#endif
             case EKeylockToggle:
                 {
                 HTI_LOG_TEXT( "EKeylockToggle" );
                 HandleKeyLockToggleL( aMessage );
                 }
                 break;
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
             case EAutoKeyGuardTime:
                 {
                 HTI_LOG_TEXT( "EAutoKeyGuardTime" );
                 HandleAutoKeyGuardTimeL( aMessage );
                 }
                 break;
+#endif
             case EEmtpyDrmRightsDb:
                 {
                 HTI_LOG_TEXT( "EEmtpyDrmRightsDb" );
@@ -558,6 +576,7 @@ void CHtiSysInfoServicePlugin::NotifyMemoryChange( TInt aAvailableMemory )
 //------------------------------------------------------------------------------
 // CHtiSysInfoServicePlugin::HandleAllowSSPropertyChange
 //------------------------------------------------------------------------------
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
 TInt CHtiSysInfoServicePlugin::HandleAllowSSPropertyChange( TAny* aPtr )
     {
     HTI_LOG_TEXT( "Allow SS property was changed" );
@@ -577,6 +596,7 @@ TInt CHtiSysInfoServicePlugin::HandleAllowSSPropertyChange( TAny* aPtr )
         }
     return err;
     }
+#endif
 
 #endif
 /*
@@ -1496,6 +1516,7 @@ void CHtiSysInfoServicePlugin::HandleLightsCommandL( const TDesC8& aMessage )
 //------------------------------------------------------------------------------
 // CHtiSysInfoServicePlugin::HandleScreenSaverCommandL
 //------------------------------------------------------------------------------
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
 void CHtiSysInfoServicePlugin::HandleScreenSaverCommandL(
                                     const TDesC8& aMessage )
     {
@@ -1573,10 +1594,12 @@ void CHtiSysInfoServicePlugin::HandleScreenSaverCommandL(
     HTI_LOG_FUNC_OUT(
                 "CHtiSysInfoServicePlugin::HandleScreenSaverCommandL" );
     }
+#endif
 
 //------------------------------------------------------------------------------
 // CHtiSysInfoServicePlugin::HandleScreenSaverTimeoutCommandL
 //------------------------------------------------------------------------------
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
 void CHtiSysInfoServicePlugin::HandleScreenSaverTimeoutCommandL(
                                     const TDesC8& aMessage )
     {
@@ -1624,6 +1647,7 @@ void CHtiSysInfoServicePlugin::HandleScreenSaverTimeoutCommandL(
     HTI_LOG_FUNC_OUT(
         "CHtiSysInfoServicePlugin::HandleScreenSaverTimeoutCommandL" );
     }
+#endif
 
 //------------------------------------------------------------------------------
 // CHtiSysInfoServicePlugin::HandleNetworkModeCommandL
@@ -1877,6 +1901,7 @@ void CHtiSysInfoServicePlugin::HandleIrActivateCommandL( const TDesC8& aMessage 
 //------------------------------------------------------------------------------
 // CHtiSysInfoServicePlugin::HandleBtPowerCommandL
 //------------------------------------------------------------------------------
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
 void CHtiSysInfoServicePlugin::HandleBtPowerCommandL( const TDesC8& aMessage )
     {
     HTI_LOG_FUNC_IN( "CHtiSysInfoServicePlugin::HandleBtPowerCommandL" );
@@ -1981,10 +2006,12 @@ void CHtiSysInfoServicePlugin::HandleBtPowerCommandL( const TDesC8& aMessage )
         }
     HTI_LOG_FUNC_OUT( "CHtiSysInfoServicePlugin::HandleBtPowerCommandL" );
     }
+#endif
 
 //------------------------------------------------------------------------------
 // CHtiSysInfoServicePlugin::HandleBtSettingsCommandL
 //------------------------------------------------------------------------------
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
 void CHtiSysInfoServicePlugin::HandleBtSettingsCommandL( const TDesC8& aMessage )
     {
     HTI_LOG_FUNC_IN( "CHtiSysInfoServicePlugin::HandleBtSettingsCommandL" );
@@ -2071,10 +2098,12 @@ void CHtiSysInfoServicePlugin::HandleBtSettingsCommandL( const TDesC8& aMessage 
     CleanupStack::PopAndDestroy(); // btSettings
     HTI_LOG_FUNC_OUT( "CHtiSysInfoServicePlugin::HandleBtSettingsCommandL" );
     }
+#endif
 
 //------------------------------------------------------------------------------
 // CHtiSysInfoServicePlugin::HandleBtDeletePairingsL
 //------------------------------------------------------------------------------
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
 void CHtiSysInfoServicePlugin::HandleBtDeletePairingsL( const TDesC8& aMessage )
     {
     HTI_LOG_FUNC_IN( "CHtiSysInfoServicePlugin::HandleBtDeletePairingsL" );
@@ -2194,6 +2223,7 @@ void CHtiSysInfoServicePlugin::HandleBtDeletePairingsL( const TDesC8& aMessage )
 
     HTI_LOG_FUNC_OUT( "CHtiSysInfoServicePlugin::HandleBtDeletePairingsL" );
     }
+#endif
 
 //------------------------------------------------------------------------------
 // CHtiSysInfoServicePlugin::HandleKeyLockToggleL
@@ -2278,6 +2308,7 @@ void CHtiSysInfoServicePlugin::HandleKeyLockToggleL( const TDesC8& aMessage )
 //------------------------------------------------------------------------------
 // CHtiSysInfoServicePlugin::HandleAutoKeyGuardTimeL
 //------------------------------------------------------------------------------
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
 void CHtiSysInfoServicePlugin::HandleAutoKeyGuardTimeL( const TDesC8& aMessage )
     {
 
@@ -2318,6 +2349,7 @@ void CHtiSysInfoServicePlugin::HandleAutoKeyGuardTimeL( const TDesC8& aMessage )
 
     HTI_LOG_FUNC_OUT( "CHtiSysInfoServicePlugin::HandleAutoKeyGuardTimeL" );
     }
+#endif
 
 
 //------------------------------------------------------------------------------
@@ -2496,6 +2528,7 @@ void CHtiSysInfoServicePlugin::HandleSignalStrengthL( const TDesC8& aMessage )
 //------------------------------------------------------------------------------
 // CHtiSysInfoServicePlugin::HandleHsdpaCommandL
 //------------------------------------------------------------------------------
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
 void CHtiSysInfoServicePlugin::HandleHsdpaCommandL( const TDesC8& aMessage )
     {
     HTI_LOG_FUNC_IN( "CHtiSysInfoServicePlugin::HandleHsdpaCommandL" );
@@ -2564,6 +2597,7 @@ void CHtiSysInfoServicePlugin::HandleHsdpaCommandL( const TDesC8& aMessage )
 
     HTI_LOG_FUNC_OUT( "CHtiSysInfoServicePlugin::HandleHsdpaCommandL" );
     }
+#endif
 
 //------------------------------------------------------------------------------
 // CHtiSysInfoServicePlugin::HandleUpdateMediaGalleryL()
@@ -2884,6 +2918,7 @@ void CHtiSysInfoServicePlugin::HandleActivateSkinL( const TDesC8& aMessage )
 //------------------------------------------------------------------------------
 // CHtiSysInfoServicePlugin::HandleSetLanguageL
 //------------------------------------------------------------------------------
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
 void CHtiSysInfoServicePlugin::HandleSetLanguageL( const TDesC8& aMessage )
     {
     HTI_LOG_FUNC_IN( "CHtiSysInfoServicePlugin::HandleSetLanguageL" );
@@ -2990,7 +3025,9 @@ void CHtiSysInfoServicePlugin::HandleSetLanguageL( const TDesC8& aMessage )
     iReply->Des().Append( 0 );
     HTI_LOG_FUNC_OUT( "CHtiSysInfoServicePlugin::HandleSetLanguageL" );
     }
+#endif
 
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
 void CHtiSysInfoServicePlugin::SetDefaultNumberModeL(TInt aMode, TInt aNbrModeType)
     {
 
@@ -3035,6 +3072,7 @@ void CHtiSysInfoServicePlugin::SetDefaultNumberModeL(TInt aMode, TInt aNbrModeTy
 
     locale.Set();
     }
+#endif
 //------------------------------------------------------------------------------
 // CHtiSysInfoServicePlugin::ParseTimeDataL
 //------------------------------------------------------------------------------
@@ -3100,6 +3138,7 @@ TInt CHtiSysInfoServicePlugin::CleanUpTempFiles()
 //------------------------------------------------------------------------------
 // CHtiSysInfoServicePlugin::CanTurnBluetoothOnL
 //------------------------------------------------------------------------------
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
 TBool CHtiSysInfoServicePlugin::CanTurnBluetoothOnL( const TBool aUseForce )
     {
     HTI_LOG_FUNC_IN("CHtiSysInfoServicePlugin::CanTurnBluetoothOnL");
@@ -3136,6 +3175,7 @@ TBool CHtiSysInfoServicePlugin::CanTurnBluetoothOnL( const TBool aUseForce )
     HTI_LOG_FUNC_OUT("CHtiSysInfoServicePlugin::CanTurnBluetoothOnL");
     return EFalse;
     }
+#endif
 
 
 // ----------------------------------------------------------------------------

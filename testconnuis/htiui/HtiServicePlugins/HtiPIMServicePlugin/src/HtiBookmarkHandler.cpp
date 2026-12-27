@@ -20,10 +20,12 @@
 #include "HtiBookmarkHandler.h"
 #include "HtiPIMServicePlugin.h"
 
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
 #include <cmconnectionmethod.h>
 #include <cmconnectionmethoddef.h>
 #include <cmdestination.h>
 #include <cmmanager.h>
+#endif
 
 #include <favouritesitem.h>
 #include <favouritesitemlist.h>
@@ -599,6 +601,7 @@ TInt CHtiBookmarkHandler::GetApUidL( const TDesC& aApName )
     HTI_LOG_FUNC_IN( "CHtiBookmarkHandler::GetApUidL" );
     TInt uid = KErrNotFound;
 
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
     RCmManager cmManager;
     cmManager.OpenL();
     CleanupClosePushL( cmManager );
@@ -661,6 +664,7 @@ TInt CHtiBookmarkHandler::GetApUidL( const TDesC& aApName )
         }
 
     CleanupStack::PopAndDestroy(); // cmManager
+#endif
     HTI_LOG_FUNC_OUT( "CHtiBookmarkHandler::GetApUidL" );
     return uid;
     }

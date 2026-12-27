@@ -28,11 +28,13 @@
 #include <ezcompressor.h>
 #include <hal.h>
 
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
 #include <AknLayoutConfig.h>
+#endif
 #include <apgtask.h> 
 #include <AknCapServerDefs.h>
 
-#if ( SYMBIAN_VERSION_SUPPORT < SYMBIAN_4 )
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 && SYMBIAN_VERSION_SUPPORT < SYMBIAN_4 )
 #include <alf/alfdrawer.h>
 #endif
 
@@ -1670,6 +1672,7 @@ void CHtiScreenshotServicePlugin::ProcessMessageL(const TDesC8& aMessage,
                     respMsg.AllocL(), KScreenshotServiceUid );
                 }
                 return;
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
            case ECmdRotateScreen:
                {
                if (aMessage.Length() != KRotateScreenCmdLength)
@@ -1681,6 +1684,8 @@ void CHtiScreenshotServicePlugin::ProcessMessageL(const TDesC8& aMessage,
                HandleRotateScreen(aMessage.Right(aMessage.Length() -1));
                return;
                }
+#endif
+
             default:
                 //Error: unknown command
                 iDispatcher->DispatchOutgoingErrorMessage(
@@ -1714,6 +1719,7 @@ void CHtiScreenshotServicePlugin::ProcessMessageL(const TDesC8& aMessage,
     }
 
 // ----------------------------------------------------------------------------
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
 void CHtiScreenshotServicePlugin::HandleRotateScreen(const TDesC8& aData)
     {
     HTI_LOG_FUNC_IN( "CHtiScreenshotServicePlugin::HandleRotateScreen" );
@@ -1813,6 +1819,7 @@ void CHtiScreenshotServicePlugin::HandleRotateScreen(const TDesC8& aData)
              
     HTI_LOG_FUNC_OUT( "CHtiScreenshotServicePlugin::HandleRotateScreen" );
     }
+#endif
 // ----------------------------------------------------------------------------
 void CHtiScreenshotServicePlugin::CreateBitmapL( TRect& aRegion,
                                                  TDisplayMode aMode )
@@ -1845,7 +1852,7 @@ void CHtiScreenshotServicePlugin::CreateBitmapL( TRect& aRegion,
     if (err == KErrNoMemory)
 	    {
 		HTI_LOG_TEXT( "screenshot in camera mode" );
-#if ( SYMBIAN_VERSION_SUPPORT < SYMBIAN_4 )
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 && SYMBIAN_VERSION_SUPPORT < SYMBIAN_4 )
 		err = CAlfDrawer::FallbackCopyScreenToBitmap(*iScreenDevice, iScreen, region);
 #endif
 		}

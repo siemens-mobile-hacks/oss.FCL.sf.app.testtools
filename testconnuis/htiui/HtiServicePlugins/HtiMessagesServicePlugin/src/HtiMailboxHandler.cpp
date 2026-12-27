@@ -17,10 +17,12 @@
 
 
 // INCLUDE FILES
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
 #include <cmconnectionmethod.h>
 #include <cmconnectionmethoddef.h>
 #include <cmdestination.h>
 #include <cmmanager.h>
+#endif
 #include <cemailaccounts.h>
 #include <etelmm.h>
 #include <iapprefs.h>
@@ -169,7 +171,9 @@ void CHtiMailboxHandler::ProcessMessageL( const TDesC8& aMessage,
             }
         else
             {
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
             iCmManager.OpenL();
+#endif
             TRAPD( err, HandleCreateMailboxL(
                     aMessage.Right( aMessage.Length() - 1 ) ) );
             if ( err != KErrNone )
@@ -938,6 +942,7 @@ TInt CHtiMailboxHandler::AccessPointUIDL( const TDesC& aApName )
     HTI_LOG_FUNC_IN( "CHtiMailboxHandler::AccessPointUIDL" );
     TInt iapId = KErrNotFound;
 
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
     // Search from uncategorised first
     RArray<TUint32> array = RArray<TUint32>();
     iCmManager.ConnectionMethodL( array );
@@ -994,6 +999,7 @@ TInt CHtiMailboxHandler::AccessPointUIDL( const TDesC& aApName )
             }
         CleanupStack::PopAndDestroy(); // destIdArray
         }
+#endif
 
     HTI_LOG_FUNC_OUT( "CHtiMailboxHandler::AccessPointUIDL" );
     return iapId;
@@ -1145,7 +1151,9 @@ void CHtiMailboxHandler::ResetVariables()
     iNewMailIndicators = EFalse;
     iSetAsDefault      = EFalse;
 
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
     iCmManager.Close();
+#endif
 
     HTI_LOG_FUNC_OUT( "CHtiMailboxHandler::ResetVariables" );
     }

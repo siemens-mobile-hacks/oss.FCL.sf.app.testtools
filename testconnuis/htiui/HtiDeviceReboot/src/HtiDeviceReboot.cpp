@@ -21,6 +21,11 @@
 #include <hal.h>
 #include <starterclient.h>
 #include <syslangutil.h>
+#include "../../symbian_version.hrh"
+
+#if ( SYMBIAN_VERSION_SUPPORT <= S60_30 )
+#include <e32power.h>
+#endif
 
 // CONSTANTS
 _LIT( KHtiDeviceRebootName, "HtiDeviceReboot" );
@@ -89,6 +94,7 @@ LOCAL_C TInt StartL()
     return error;
     }
 
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
 LOCAL_C TInt Reboot(RStarterSession::TResetReason aReason)
     {
     RStarterSession session;
@@ -124,6 +130,23 @@ LOCAL_C TInt RestoreFactorySettings( TBool aIsDeepRfs )
         }
     return error;
     }
+#else
+// The starter of S60 3.0 takes a reset request for a startup state
+LOCAL_C TInt Reboot(RStarterSession::TResetReason /*aReason*/)
+    {
+    TInt error = Power::EnableWakeupEvents( EPwRestart );
+    if ( error == KErrNone )
+        {
+        error = Power::PowerDown();
+        }
+    return error;
+    }
+
+LOCAL_C TInt RestoreFactorySettings( TBool /*aIsDeepRfs*/ )
+    {
+    return KErrNotSupported;
+    }
+#endif
 
 GLDEF_C TInt E32Main()
     {

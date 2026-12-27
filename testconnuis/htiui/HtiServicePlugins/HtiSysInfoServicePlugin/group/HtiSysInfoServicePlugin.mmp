@@ -50,7 +50,9 @@ LIBRARY         aknskinsrv.lib
 LIBRARY         bafl.lib
 LIBRARY         btdevice.lib
 LIBRARY         btmanclient.lib
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
 LIBRARY         btengsettings.lib
+#endif
 LIBRARY         c32.lib
 LIBRARY         centralrepository.lib
 LIBRARY         customapi.lib

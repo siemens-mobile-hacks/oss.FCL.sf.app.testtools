@@ -26,6 +26,9 @@ VENDORID        0x101FB657
 
 CAPABILITY      ALL -TCB
 
+// syslangutil.h names its class before the members
+OPTION          GCCE -fpermissive
+
 SOURCEPATH      ../src
 SOURCE          HtiDeviceReboot.cpp
 

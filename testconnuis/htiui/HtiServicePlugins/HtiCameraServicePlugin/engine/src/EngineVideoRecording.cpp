@@ -22,6 +22,7 @@
 
 
 #include "EngineVideoRecording.h"
+#include "../../../../symbian_version.hrh"
 #include "VideoRecordingQualityLevels.h"
 // EXTERNAL DATA STRUCTURES
 
@@ -77,6 +78,7 @@ void CEngineVideoRecording::ConstructL(MEngineVideoRecordingObserver& aObserver,
         User::Leave( KErrHardwareNotAvailable );
         }
 
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
     // Create a new Camera API implementation object, if supported
     TRAPD( err, iCamera = CCamera::New2L( static_cast<MCameraObserver2&>(*this), aCameraIndex, KCameraPriority ) );
     if ( err )
@@ -91,6 +93,9 @@ void CEngineVideoRecording::ConstructL(MEngineVideoRecordingObserver& aObserver,
         {
     HTI_LOG_TEXT("CEngineVideoRecording::ConstructL() using MCameraObserver2"); 
         }
+#else
+    iCamera = CCamera::NewL( static_cast<MCameraObserver&>(*this), aCameraIndex );
+#endif
 
 
     // Get camera handle.

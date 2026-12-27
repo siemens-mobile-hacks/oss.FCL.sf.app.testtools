@@ -19,10 +19,12 @@
 // INCLUDE FILES
 #include "HtiMessagesServicePlugin.h"
 #include "MessageMgmntHandler.h"
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
 #include "HtiIAPHandler.h"
+#endif
 #include "HtiMailboxHandler.h"
 #include "HtiMsgSettingsHandler.h"
-#if ( SYMBIAN_VERSION_SUPPORT < SYMBIAN_4 )
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 && SYMBIAN_VERSION_SUPPORT < SYMBIAN_4 )
 #include "HtiNotificationHandler.h"
 #endif
 
@@ -54,10 +56,12 @@ CHtiMessagesServicePlugin::~CHtiMessagesServicePlugin()
     {
     HTI_LOG_TEXT( "CHtiMessagesServicePlugin destroy" );
     delete iMessageHandler;
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
     delete iIAPHandler;
+#endif
     delete iMailboxHandler;
     delete iMsgSettingsHandler;
-#if ( SYMBIAN_VERSION_SUPPORT < SYMBIAN_4 )
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 && SYMBIAN_VERSION_SUPPORT < SYMBIAN_4 )
     delete iNotificationHandler;
 #endif
     }
@@ -103,6 +107,7 @@ void CHtiMessagesServicePlugin::ProcessMessageL( const TDesC8& aMessage,
             }
         iMailboxHandler->ProcessMessageL( aMessage, aPriority );
         }
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
     else if ( command >= ECreateIAP && command <= ESetDefaultConnection )
         {
         if ( !iIAPHandler )
@@ -112,6 +117,7 @@ void CHtiMessagesServicePlugin::ProcessMessageL( const TDesC8& aMessage,
             }
         iIAPHandler->ProcessMessageL( aMessage, aPriority );
         }
+#endif
 
     else if ( command >= ESetDefaultSmsCenter && command <= ESetMmsSettings )
         {
@@ -123,7 +129,7 @@ void CHtiMessagesServicePlugin::ProcessMessageL( const TDesC8& aMessage,
         iMsgSettingsHandler->ProcessMessageL( aMessage, aPriority );
         }
 
-#if ( SYMBIAN_VERSION_SUPPORT < SYMBIAN_4 )
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 && SYMBIAN_VERSION_SUPPORT < SYMBIAN_4 )
     else if ( command >= ECreateVoiceMessageNotification && command <= EClearAllNotifications)
         {
         if( !iNotificationHandler )

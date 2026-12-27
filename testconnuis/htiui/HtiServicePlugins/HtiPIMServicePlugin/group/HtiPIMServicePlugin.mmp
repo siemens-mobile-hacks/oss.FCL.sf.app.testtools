@@ -45,7 +45,9 @@ START RESOURCE  ../data/200212C3.rss
 TARGET          HtiPIMServicePlugin.rsc
 END
 
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
 LIBRARY         cmmanager.lib
+#endif
 LIBRARY         apgrfx.lib
 LIBRARY         calinterimapi.lib
 LIBRARY         charconv.lib

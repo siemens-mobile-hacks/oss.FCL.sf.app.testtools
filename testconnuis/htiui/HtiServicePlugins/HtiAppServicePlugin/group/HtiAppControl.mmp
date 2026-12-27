@@ -45,13 +45,17 @@ LIBRARY     apmime.lib
 LIBRARY     ws32.lib
 #if ( SYMBIAN_VERSION_SUPPORT < SYMBIAN_4 )
 LIBRARY     swinstcli.lib
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
 LIBRARY     widgetregistryclient.lib
+#endif
 #else
 LIBRARY     sif.lib       // USIF
 LIBRARY     scrclient.lib // SCR
 #endif
 LIBRARY     sisregistryclient.lib
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
 LIBRARY     javaregistryclient.lib
+#endif
 LIBRARY     flogger.lib
 
 SMPSAFE

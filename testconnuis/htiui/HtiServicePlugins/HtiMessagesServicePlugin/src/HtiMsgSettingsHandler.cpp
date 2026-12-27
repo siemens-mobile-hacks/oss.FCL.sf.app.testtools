@@ -23,10 +23,12 @@
 #include <HtiDispatcherInterface.h>
 #include <HtiLogging.h>
 
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
 #include <cmconnectionmethod.h>
 #include <cmconnectionmethoddef.h>
 #include <cmdestination.h>
 #include <cmmanager.h>
+#endif
 
 #include <csmsaccount.h>
 #include <mmssettings.h>
@@ -727,6 +729,7 @@ TInt CHtiMsgSettingsHandler::GetAccessPointUIDL( const TDesC& aApName )
     HTI_LOG_FUNC_IN( "CHtiMsgSettingsHandler::GetAccessPointUIDL" );
     TInt uid = KErrNotFound;
 
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
     RCmManager cmManager;
     cmManager.OpenL();
     CleanupClosePushL( cmManager );
@@ -789,6 +792,7 @@ TInt CHtiMsgSettingsHandler::GetAccessPointUIDL( const TDesC& aApName )
         }
 
     CleanupStack::PopAndDestroy(); // cmManager
+#endif
 
     HTI_LOG_FUNC_OUT( "CHtiMsgSettingsHandler::GetAccessPointUIDL" );
     return uid;

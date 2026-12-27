@@ -24,6 +24,7 @@
 #include <HtiDispatcherInterface.h>
 #include <HtiLogging.h>
 #include <hwrmlightdomaincrkeys.h>
+#include "../../../symbian_version.hrh"
 
 // CONSTANTS
 _LIT8( KErrorMissingCommand, "Command was not given - message was empty" );
@@ -76,11 +77,13 @@ CHtiKeyEventServicePlugin::~CHtiKeyEventServicePlugin()
 void CHtiKeyEventServicePlugin::ConstructL()
     {
     HTI_LOG_FUNC_IN( "CHtiKeyEventServicePlugin::ConstructL" );
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
     iCenRepSession = CRepository::NewL( KCRUidLightSettings );
     iLightTimeoutSettingHandler = CCenRepNotifyHandler::NewL( *this,
             *iCenRepSession, CCenRepNotifyHandler::EIntKey,
             KDisplayLightsTimeout );
     iLightTimeoutSettingHandler->StartListeningL();
+#endif
     HTI_LOG_FUNC_OUT( "CHtiKeyEventServicePlugin::ConstructL" );
     }
 

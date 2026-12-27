@@ -32,10 +32,12 @@ SOURCEPATH      ../src
 SOURCE          proxy.cpp
 SOURCE          HtiMessagesServicePlugin.cpp
 SOURCE          MessageMgmntHandler.cpp
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
 SOURCE          HtiIAPHandler.cpp
+#endif
 SOURCE          HtiMailboxHandler.cpp
 SOURCE          HtiMsgSettingsHandler.cpp
-#if ( SYMBIAN_VERSION_SUPPORT < SYMBIAN_4 )
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 && SYMBIAN_VERSION_SUPPORT < SYMBIAN_4 )
 SOURCE          HtiNotificationHandler.cpp
 #endif
 
@@ -51,8 +53,10 @@ LIBRARY         apmime.lib
 LIBRARY         bafl.lib
 LIBRARY         centralRepository.lib
 LIBRARY         charconv.lib
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 )
 LIBRARY         cmmanager.lib
 LIBRARY         connmon.lib
+#endif
 LIBRARY         ecom.lib
 LIBRARY         efsrv.lib
 LIBRARY         euser.lib
@@ -66,7 +70,7 @@ LIBRARY         etext.lib
 LIBRARY         mmsserversettings.lib
 LIBRARY         flogger.lib
 
-#if ( SYMBIAN_VERSION_SUPPORT < SYMBIAN_4 )
+#if ( SYMBIAN_VERSION_SUPPORT > S60_30 && SYMBIAN_VERSION_SUPPORT < SYMBIAN_4 )
 // For CHtiNotificationHandler to create voice message notification
 LIBRARY         avkon.lib
 LIBRARY         aknnotify.lib
