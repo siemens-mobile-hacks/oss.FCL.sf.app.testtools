@@ -246,15 +246,7 @@ void CMessageMgmntHandler::HandleCreateSmsL( const TDesC8& aData )
         // create a new message
         smsMtm->CreateMessageL( defaultServiceId );
 
-        if ( folder == EInbox )
-            {
-            CSmsHeader* smsHeader = &( smsMtm->SmsHeader() );
-            delete smsHeader;
-            smsHeader = NULL;
-            smsHeader = CSmsHeader::NewL( CSmsPDU::ESmsDeliver, smsMtm->Body() );
-            smsHeader->SetFromAddressL( fromTo->Des() );
-            }
-        else
+        if ( folder != EInbox )
             {
             smsMtm->AddAddresseeL( fromTo->Des() );
 
@@ -277,6 +269,21 @@ void CMessageMgmntHandler::HandleCreateSmsL( const TDesC8& aData )
 
         // save the message
         smsMtm->SaveMessageL();
+
+        // The MTM creates only outgoing messages, so replace the header of
+        // an incoming one.
+        if ( folder == EInbox )
+            {
+            CMsvStore* store = smsMtm->Entry().EditStoreL();
+            CleanupStack::PushL( store );
+            CSmsHeader* smsHeader = CSmsHeader::NewL( CSmsPDU::ESmsDeliver,
+                                                      smsMtm->Body() );
+            CleanupStack::PushL( smsHeader );
+            smsHeader->SetFromAddressL( fromTo->Des() );
+            smsHeader->StoreL( *store );
+            store->CommitL();
+            CleanupStack::PopAndDestroy( 2 ); // smsHeader, store
+            }
 
         // get the entry of the message
         TMsvEntry tentry = smsMtm->Entry().Entry();
@@ -1361,11 +1368,7 @@ void CMessageMgmntHandler::HandleCreateSmartMsgL( const TDesC8& aData )
         smsMtm->CreateMessageL( defaultServiceId );
 
         // update the message header
-        CSmsHeader* smsHeader = &( smsMtm->SmsHeader() );
-        delete smsHeader;
-        smsHeader = NULL;
-        smsHeader = CSmsHeader::NewL( CSmsPDU::ESmsSubmit, smsMtm->Body() );
-        smsHeader->SetFromAddressL( fromTo->Des() );
+        smsMtm->SmsHeader().SetFromAddressL( fromTo->Des() );
 
         // set body, the actual BIO message content
         smsMtm->Body().Reset();
